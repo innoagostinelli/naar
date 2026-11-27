@@ -29,7 +29,7 @@
       </thead>
       <tbody>
         <% @categories.each do |cat| %>
-          <% active_count = cat.products.select(&:active?).size %>
+          <% active_count = cat.active_listed_products_count %>
           <tr>
             <td class="text-center text-muted"><%= cat.position %></td>
             <td>
@@ -39,7 +39,12 @@
                 <span class="text-muted">Sin imagen</span>
               <% end %>
             </td>
-            <td class="fw-semibold"><%= cat.name %></td>
+            <td class="fw-semibold">
+              <%= cat.name %>
+              <% if cat.discount? %>
+                <div class="small text-muted fw-normal">Automática: incluye los productos en oferta</div>
+              <% end %>
+            </td>
             <td><code class="text-muted"><%= cat.slug %></code></td>
             <td>
               <span class="badge-status <%= active_count > 0 ? "status-active" : "badge-count-zero" %>">

@@ -2,6 +2,12 @@ class Category < ApplicationRecord
   include AttachmentValidatable
   include AccentInsensitiveSearch
 
+  # Categoría "automática": además de sus productos asignados, muestra todos
+  # los productos con etiqueta "oferta" (sin sacarlos de su categoría real).
+  # Se reconoce por el slug, que no cambia al renombrarla (solo se genera si
+  # está vacío).
+  DISCOUNT_SLUG = "descuentos".freeze
+
   has_many :products, -> { order(:position) }, dependent: :destroy
   has_one_attached :image
 
@@ -23,6 +29,25 @@ class Category < ApplicationRecord
 
   def self.ransackable_associations(auth_object = nil)
     %w[products]
+  end
+
+  def discount?
+    slug == DISCOUNT_SLUG
+  end
+
+  # Productos que se listan bajo esta categoría (cualquier estado).
+  def listed_products
+    scope = Product.where(category_id: id)
+    discount? ? scope.or(Product.where(flag: :oferta)) : scope
+  end
+
+  # Usa la asociación precargada salvo en "Descuentos" (una query extra).
+  def active_listed_products_count
+    discount? ? listed_products.active.count : products.select(&:active?).size
+  end
+
+  def any_listed_products?
+    discount? ? listed_products.exists? : products.any?
   end
 
   private

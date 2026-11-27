@@ -16,3 +16,19 @@ body_borrador:
   category: ropa
   price: 18.00
   status: draft
+
+blusa_oferta:
+  name: Blusa Satinada
+  category: ropa
+  price: 20.00
+  compare_at_price: 30.00
+  flag: oferta
+  status: active
+
+falda_oferta_borrador:
+  name: Falda Plisada
+  category: ropa
+  price: 15.00
+  compare_at_price: 22.00
+  flag: oferta
+  status: draft

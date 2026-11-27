@@ -21,6 +21,9 @@
           <%= f.label :name, "Nombre", class: "form-label" %>
           <%= f.text_field :name, class: "form-control", placeholder: "Vestidos" %>
           <div class="form-text">El slug se genera automáticamente a partir del nombre.</div>
+          <% if category.discount? %>
+            <div class="form-text">Categoría automática: además de sus productos, muestra todos los que tienen la etiqueta "Oferta".</div>
+          <% end %>
         </div>
         <div class="col-md-2">
           <%= f.label :position, "Posición", class: "form-label" %>

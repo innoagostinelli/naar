@@ -2,3 +2,8 @@ ropa:
   name: Ropa
   slug: ropa
   position: 1
+
+descuentos:
+  name: Descuentos
+  slug: descuentos
+  position: 0

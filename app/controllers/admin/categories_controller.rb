@@ -7,13 +7,13 @@ class Admin::CategoriesController < Admin::BaseController
 
     @stats = [
       { value: categories.size,                                     label: "Total categorías" },
-      { value: categories.count { |c| c.products.any? },   label: "Con productos" },
-      { value: categories.count { |c| c.products.empty? }, label: "Sin productos" },
+      { value: categories.count(&:any_listed_products?),           label: "Con productos" },
+      { value: categories.count { |c| !c.any_listed_products? }, label: "Sin productos" }
     ]
 
     case params[:has_products]
-    when "yes" then categories = categories.select { |c| c.products.any? }
-    when "no"  then categories = categories.select { |c| c.products.empty? }
+    when "yes" then categories = categories.select(&:any_listed_products?)
+    when "no"  then categories = categories.reject(&:any_listed_products?)
     end
 
     @categories = categories

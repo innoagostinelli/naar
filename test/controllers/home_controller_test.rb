@@ -10,3 +10,18 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes @response.body, products(:body_borrador).name
   end
 end
+
+class HomeDiscountCategoryTest < ActionDispatch::IntegrationTest
+  test "la sección Descuentos muestra los productos en oferta activos" do
+    get root_path
+
+    section = css_select("#cat-section-descuentos").first
+    assert section, "debería existir la sección Descuentos"
+    assert_includes section.text, products(:blusa_oferta).name
+    assert_not_includes section.text, products(:falda_oferta_borrador).name
+    assert_not_includes section.text, products(:remera).name
+
+    ropa = css_select("#cat-section-ropa").first
+    assert_includes ropa.text, products(:blusa_oferta).name
+  end
+end
